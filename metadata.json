@@ -1,0 +1,6 @@
+{
+  "name": "Book Easy",
+  "description": "Book Easy — Safe, affordable bike, auto, and cab rides with real distance fares and OTP trip verification.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
