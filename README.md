@@ -2,7 +2,7 @@
 
 A full-stack, real-time cab booking web application built with **React 19**, **TypeScript**, **Vite**, **Tailwind CSS v4**, and **Leaflet**. Designed for both **Riders** and **Drivers** with interactive map routing, server-calculated fares, JWT authentication, and real-time Gmail OTP password recovery.
 
-> **Live Demo:** `<your-vercel-link>`  
+> **Live Demo:** `https://cab-booking-frontend-two.vercel.app/`  
 > **Backend Repository:** [cab-booking-backend](https://github.com/Richa-create745/cab-booking-backend)
 
 ---
