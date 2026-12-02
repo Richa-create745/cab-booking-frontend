@@ -323,11 +323,13 @@ export default function App() {
         {view === 'profile' && auth && (
           <ProfilePage
             auth={auth}
-            onProfileUpdated={(updatedName) => {
-              const updatedAuth = { ...auth, name: updatedName };
+            onProfileUpdated={({ name: updatedName, email: updatedEmail }) => {
+              const updatedAuth = { ...auth, name: updatedName, email: updatedEmail };
               saveStoredAuth(updatedAuth);
               setAuth(updatedAuth);
             }}
+            onLogout={handleLogout}
+            onAccountDeleted={handleLogout}
           />
         )}
 

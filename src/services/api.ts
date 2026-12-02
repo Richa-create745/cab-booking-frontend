@@ -36,7 +36,7 @@ export function setApiBaseUrl(url: string): void {
   }
 }
 
- export function getStoredAuth(): AuthUser | null {
+export function getStoredAuth(): AuthUser | null {
   try {
     let raw = sessionStorage.getItem(AUTH_STORAGE_KEY);
     if (!raw) {
@@ -127,6 +127,7 @@ async function request<T>(
 
   return data as unknown as T;
 }
+
 export const authApi = {
   login(email: string, password: string): Promise<AuthUser> {
     return request<AuthUser>('/auth/login', {
@@ -254,6 +255,10 @@ export const ridesApi = {
       body: JSON.stringify({ reason }),
     });
   },
+
+  deleteRide(rideId: number): Promise<void> {
+    return request<void>(`/rides/${rideId}`, { method: 'DELETE' });
+  },
 };
 
 export const usersApi = {
@@ -263,7 +268,7 @@ export const usersApi = {
 
   update(
     userId: number,
-    payload: { name?: string; phnNumber?: string; password?: string }
+    payload: { name?: string; email?: string; phnNumber?: string; password?: string }
   ): Promise<UserProfile> {
     return request<UserProfile>(`/users/${userId}`, {
       method: 'PUT',
@@ -293,6 +298,7 @@ export const driversApi = {
     driverId: number,
     payload: {
       name?: string;
+      email?: string;
       phnNumber?: string;
       vehicleDetails?: string;
       password?: string;
@@ -318,7 +324,6 @@ export const driversApi = {
     return request<void>(`/drivers/${driverId}`, { method: 'DELETE' });
   },
 };
-
 
 export const paymentsApi = {
   process(rideId: number, paymentMethod: PaymentMethod): Promise<PaymentRecord> {
@@ -438,4 +443,3 @@ export const osrmApi = {
     }
   },
 };
-
