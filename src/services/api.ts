@@ -127,7 +127,6 @@ async function request<T>(
 
   return data as unknown as T;
 }
-
 export const authApi = {
   login(email: string, password: string): Promise<AuthUser> {
     return request<AuthUser>('/auth/login', {
@@ -151,9 +150,32 @@ export const authApi = {
       body: JSON.stringify(payload),
     });
   },
+
+  sendForgotPasswordOtp(email: string): Promise<{ message?: string }> {
+    return request<{ message?: string }>('/auth/forgot-password/send-otp', {
+      method: 'POST',
+      skipAuth: true,
+      body: JSON.stringify({ email }),
+    });
+  },
+
+  verifyForgotPasswordOtp(
+    email: string,
+    otp: string
+  ): Promise<{ resetToken: string; message?: string }> {
+    return request<{ resetToken: string; message?: string }>(
+      '/auth/forgot-password/verify-otp',
+      {
+        method: 'POST',
+        skipAuth: true,
+        body: JSON.stringify({ email, otp }),
+      }
+    );
+  },
+
   resetPassword(payload: {
     email: string;
-    phoneNumber: string;
+    resetToken: string;
     newPassword: string;
   }): Promise<{ message?: string }> {
     return request<{ message?: string }>('/auth/reset-password', {
